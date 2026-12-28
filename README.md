@@ -1,5 +1,9 @@
 # MarketMate
 
+**[Open the live app](https://market-mate-beta.vercel.app)**
+
+![MarketMate sign-in page with a sample portfolio](docs/screenshot.jpg)
+
 A modern full-stack stock portfolio web app built with Next.js, Tailwind CSS, Firebase Authentication, and Firestore.
 
 ## Features
@@ -11,7 +15,6 @@ A modern full-stack stock portfolio web app built with Next.js, Tailwind CSS, Fi
 - Glassmorphism dark fintech design
 - Responsive sidebar navigation (mobile drawer)
 - **Gemini AI Copilot** — educational investing chat on dashboard & `/copilot`
-- AI insights placeholder section
 - Firestore-ready hooks for user portfolio data
 
 ## Tech stack
@@ -81,7 +84,7 @@ src/
 │   └── ui/             # Button, stat cards
 ├── context/            # Auth provider
 ├── hooks/              # Portfolio, watchlist, live quotes, search
-├── lib/stocks/         # Alpha Vantage, cache, fallback data
+├── lib/stocks/         # Yahoo Finance, cache, fallback data
 ├── app/api/stocks/     # Secure server API routes
 ├── lib/                # Firebase, finance utils
 └── types/              # TypeScript interfaces
@@ -98,16 +101,9 @@ GEMINI_API_KEY=your_key_here
 
 The assistant explains investing concepts, analyzes diversification from your portfolio context, and avoids buy/sell advice. Chat history persists in the browser for the session.
 
-### 6. Alpha Vantage (live stock data)
+### 6. Market data
 
-1. Get a free API key at [Alpha Vantage](https://www.alphavantage.co/support/#api-key).
-2. Add to `.env.local` (server-only — **do not** use `NEXT_PUBLIC_`):
-
-```
-ALPHA_VANTAGE_API_KEY=your_key_here
-```
-
-Live quotes are fetched through Next.js API routes with in-memory caching (5 min quotes, 30 min search) to stay within free-tier limits. If the limit is hit, realistic fallback prices are shown with a banner.
+Prices, charts and symbol search come from Yahoo Finance, so no key is needed. Requests go through the app's own API routes, which cache quotes in memory for 5 minutes. If the provider can't be reached the app shows fallback prices with a banner.
 
 ## Demo / presentation account
 
@@ -123,7 +119,7 @@ Demo seed data lives in `src/lib/demo/seed-data.ts`.
 
 ## Personal accounts
 
-New users see empty onboarding states until they add investments. Holdings and watchlists persist per user in Firestore with live Alpha Vantage prices.
+New users see empty onboarding states until they add investments. Holdings and watchlists persist per user in Firestore with live prices.
 
 ## Scripts
 
